@@ -1,9 +1,10 @@
 import './App.css'
-import { BrowserRouter , Routes, Route } from "react-router-dom";
-import ProductList from './pages/ProductList';
-import ProductComparator from './pages/ProductComparator';
-import ProductDetail from './pages/ProductDetail';
+import { BrowserRouter , Routes, Route } from 'react-router-dom';
 import { GlobalProvider } from './context/GlobalContext';
+import ProductListTech from './pages/tech/ProductListTech';
+import ProductComparatorTech from './pages/tech/ProductComparatorTech';
+import ProductDetailTech from './pages/tech/ProductDetailTech';
+import DefaultLayout from './layout/DefaultLayout';
 
 function App() {
 
@@ -12,8 +13,11 @@ function App() {
     <GlobalProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ProductList />}/>
-          <Route path="/compare" element={<ProductComparator />} />
+          <Route element={<DefaultLayout />}>
+            <Route path="/" element={<ProductListTech />}/>
+            <Route path="/tech/:id" element={<ProductDetailTech />} />
+            <Route path="/compare" element={<ProductComparatorTech />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </GlobalProvider>
