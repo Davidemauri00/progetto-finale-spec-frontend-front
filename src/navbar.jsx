@@ -2,9 +2,9 @@
 
 export default function NavBar() {
     return (
-        <nav className="d-flex justify-content-evenly bg-dark" >
-            <a className="nav" href="/">Lista Prodotti Smart Techi</a>
-            <a className="nav" href="/compare">Compara i due Prodotti</a>
+        <nav className="navbar justify-content-evenly bg-dark" >
+            <a className="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="/">Lista Prodotti Smart Tech</a>
+            <a className="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="/compare">Compara i due Prodotti</a>
         </nav>
     )
 }

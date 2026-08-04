@@ -7,9 +7,9 @@ export default function ProductListTech (){
     return (
     <div>
         <h1>Lista dei Prodotti TECH</h1>
-        <table className="table">
+        <table className="table table-success table-hover table-striped-columns">
             <thead>
-                <tr className="">
+                <tr className="table-dark">
                     <th>Titolo</th>
                     <th>Categoria</th>
                 </tr>

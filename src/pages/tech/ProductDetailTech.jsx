@@ -26,7 +26,7 @@ export default function ProductDetailTech (){
                 <div className="p-2 container">
                     <img src={singleTech.image} alt="immagine prodotto" />
                 </div>
-                <div className="p-2 container">
+                <div className="p-2 container border border-4 bg-success-subtle border-success rounded">
                     <p><strong>Categoria:</strong> {singleTech.category}</p>
                     <p><strong>Prezzo:</strong> {singleTech.price}$</p>
                     <p><strong>Marchio:</strong> {singleTech.brand}</p>
