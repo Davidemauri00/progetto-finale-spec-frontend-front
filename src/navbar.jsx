@@ -2,9 +2,9 @@
 
 export default function NavBar() {
     return (
-        <nav>
-            <a href="">Lista Prodotti Smart Tech ed accessori</a>
-            <a href="">Lista Prodotti Fotocamera ed obiettivi</a>
+        <nav className="d-flex justify-content-evenly bg-dark" >
+            <a className="nav" href="/">Lista Prodotti Smart Techi</a>
+            <a className="nav" href="/compare">Compara i due Prodotti</a>
         </nav>
     )
 }

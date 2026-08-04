@@ -4,6 +4,7 @@ import { GlobalProvider } from './context/GlobalContext';
 import ProductListTech from './pages/tech/ProductListTech';
 import ProductComparatorTech from './pages/tech/ProductComparatorTech';
 import ProductDetailTech from './pages/tech/ProductDetailTech';
+import ProductNotFound from './pages/tech/ProductNotFound';
 import DefaultLayout from './layout/DefaultLayout';
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
             <Route path="/" element={<ProductListTech />}/>
             <Route path="/tech/:id" element={<ProductDetailTech />} />
             <Route path="/compare" element={<ProductComparatorTech />} />
+            <Route path="/err" element={<ProductNotFound />}/>
           </Route>
         </Routes>
       </BrowserRouter>
