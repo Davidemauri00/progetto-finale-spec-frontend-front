@@ -1,11 +1,24 @@
-import { useMemo, useContext, useState } from "react";
+import { useMemo, useContext, useState, useCallback } from "react";
 import { GlobalContext } from "../../context/GlobalContext";
 import ProductRow from "../../component/ProductRow";
+
+function debounce(callback, delay) {
+  let timer;
+    
+  return (value) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      callback(value);
+    }, delay);
+  };
+}
+
 
 export default function ProductListTech (){
     const { techs } = useContext(GlobalContext);
     const [ordinaPer, setOrdinaPer] = useState("accessory");
     const [ordinaSenso, setOrdinaSenso] = useState(1);
+    const [filtroQuery, setFiltroQuery] = useState("");
 
     const cambiaOrdine = (campo) => {
         if (ordinaPer === campo){
@@ -18,7 +31,7 @@ export default function ProductListTech (){
     }
 
     const ordineQuery = useMemo(() => {
-        return techs.sort((a, b) => {
+        return techs.filter(t => t.title.toLowerCase().includes(filtroQuery.toLocaleLowerCase())).sort((a, b) => {
             let compara;
             if(ordinaPer === "titolo"){
                 compara = a.title.localeCompare(b.title);
@@ -30,11 +43,20 @@ export default function ProductListTech (){
             }
             return compara * ordinaSenso;
         });
-    }, [techs, ordinaPer, ordinaSenso]);
+    }, [techs, ordinaPer, ordinaSenso, filtroQuery]);
+
+    const debounceFiltro = useCallback(debounce(setFiltroQuery, 300), []);
 
     return (
     <div>
         <h1>Lista dei Prodotti TECH</h1>
+        <div className="mx-5 mb-3">
+            <h2>Ricerca Prodotto:</h2>
+            <input type="text"
+            className="form-control"
+            placeholder="Cerca il prodotto..." 
+            onChange={e => debounceFiltro(e.target.value)} />
+        </div>
         <table className="table table-success table-hover table-striped-columns">
             <thead>
                 <tr className="table-dark">
