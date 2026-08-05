@@ -23,14 +23,26 @@ export default function ProductDetailTech (){
         <div>
             <h1>{singleTech.title}</h1>
             <div className="d-flex mb-3 justify-content-evenly">
-                <div className="p-2 contenitore">
+                <div className="p-2 contenitore-dettaglio">
                     <img src={singleTech.image} alt="immagine prodotto" />
                 </div>
-                <div className="p-2 contenitore border border-4 bg-success-subtle border-success rounded">
-                    <p><strong>Categoria:</strong> {singleTech.category}</p>
-                    <p><strong>Prezzo:</strong> {singleTech.price}$</p>
-                    <p><strong>Marchio:</strong> {singleTech.brand}</p>
-                    <p><strong>tipo di dispositivo:</strong> {singleTech.device}</p>
+                <div className="d-flex flex-column justify-content-center p-2 contenitore-dettaglio border border-4 bg-success-subtle border-success rounded">
+                    <div className="m-2">
+                        <h2>Categoria:</h2>
+                        <p>{singleTech.category}</p>
+                    </div>
+                    <div className="m-2">
+                        <h2>Prezzo:</h2>
+                        <p>{singleTech.price}€</p>
+                    </div>
+                    <div className="m-2">
+                        <h2>Marchio:</h2>
+                        <p>{singleTech.brand}</p>
+                    </div>
+                    <div className="m-2">
+                        <h2>Dispositivo:</h2>
+                        <p>{singleTech.device}</p>
+                    </div>
                 </div>
             </div>
         </div>

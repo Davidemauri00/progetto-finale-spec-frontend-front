@@ -3,17 +3,14 @@
     height: 200px;
 }
 
-
-
-/* Resize images */
 .contenitore img {
     width: auto;
     height: 90%;
 }
 
 .contenitore-dettaglio {
-    width: auto;
-    height: 90%;
+    width: 500px;
+    height: 400px;
 }
 
 .contenitore-dettaglio img {
