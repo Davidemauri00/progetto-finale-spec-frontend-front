@@ -11,6 +11,7 @@ const useProducts = () => {
             .then((data) => setTechs(data))
             .catch((error) => console.error("Error fetching:", error));
     }, []);
+    
 
 
     return { techs }

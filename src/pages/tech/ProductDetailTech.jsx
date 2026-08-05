@@ -23,10 +23,10 @@ export default function ProductDetailTech (){
         <div>
             <h1>{singleTech.title}</h1>
             <div className="d-flex mb-3 justify-content-evenly">
-                <div className="p-2 container">
+                <div className="p-2 contenitore">
                     <img src={singleTech.image} alt="immagine prodotto" />
                 </div>
-                <div className="p-2 container border border-4 bg-success-subtle border-success rounded">
+                <div className="p-2 contenitore border border-4 bg-success-subtle border-success rounded">
                     <p><strong>Categoria:</strong> {singleTech.category}</p>
                     <p><strong>Prezzo:</strong> {singleTech.price}$</p>
                     <p><strong>Marchio:</strong> {singleTech.brand}</p>
