@@ -20,6 +20,8 @@ export default function ProductListTech (){
     const [ordinaSenso, setOrdinaSenso] = useState(1);
     const [filtroQuery, setFiltroQuery] = useState("");
 
+    const ordineIcona = ordinaSenso === 1 ? "↓" : "↑";
+
     const cambiaOrdine = (campo) => {
         if (ordinaPer === campo){
             setOrdinaSenso(num => num === 1 ? -1 : 1);
@@ -60,8 +62,8 @@ export default function ProductListTech (){
         <table className="table table-success table-hover table-striped-columns">
             <thead>
                 <tr className="table-dark">
-                    <th onClick={() => cambiaOrdine("titolo")}>Titolo</th>
-                    <th onClick={() => cambiaOrdine("categoria")}>Categoria</th>
+                    <th onClick={() => cambiaOrdine("titolo")}>Titolo {ordinaPer === "titolo" ? ordineIcona : ""}</th>
+                    <th onClick={() => cambiaOrdine("categoria")}>Categoria {ordinaPer === "categoria" ? ordineIcona : ""}</th>
                 </tr>
             </thead>
             <tbody>
