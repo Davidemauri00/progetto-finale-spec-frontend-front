@@ -1,5 +1,6 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect, useContext, useMemo, useCallback, useRef} from "react";
 import { useParams , useNavigate} from "react-router-dom"
+import { GlobalContext } from "../../context/GlobalContext";
 const { VITE_API_URL } = import.meta.env;
 
 
@@ -7,6 +8,8 @@ export default function ProductDetailTech (){
     const { id } = useParams();
     const [singleTech, setSingleTech] = useState({});
     const navigate = useNavigate();
+    const { favorite, addFavorite, cancFavorite} = useContext(GlobalContext);
+
     useEffect(() => {
         fetch(`${VITE_API_URL}/teches/${id}`)
             .then(res => {
@@ -19,12 +22,26 @@ export default function ProductDetailTech (){
             .catch((error) => navigate("/err"));
     }, []);
 
+    const isFavorite = () => {
+        return favorite.some(f => f.id === parseInt(id));
+    }
+
+    const CambiaFavorite = async () => {
+            if (isFavorite()){
+                await cancFavorite(parseInt(id));
+            }
+            else{
+                await addFavorite(parseInt(id));
+            }
+    };   
+
     return (
         <div>
             <h1>{singleTech.title}</h1>
             <div className="d-flex mb-3 justify-content-evenly">
                 <div className="p-2 contenitore-dettaglio">
                     <img src={singleTech.image} alt="immagine prodotto" />
+                    <button className={isFavorite() ? "btn btn-danger" : "btn btn-primary"} onClick={() => CambiaFavorite()}>{isFavorite() ? "Cancella tra i preferiti" : "Aggiungi tra i preferiti"}</button>
                 </div>
                 <div className="d-flex flex-column justify-content-center p-2 contenitore-dettaglio border border-4 bg-success-subtle border-success rounded">
                     <div className="m-2">
@@ -44,6 +61,10 @@ export default function ProductDetailTech (){
                         <p>{singleTech.device}</p>
                     </div>
                 </div>
+            </div>
+            <div>
+                {favorite.some(f => f.id === parseInt(id)) ? (<p>Sono un preferitoo</p>) : (<p>"ciaooo"</p>)}
+
             </div>
         </div>
     )
