@@ -33,7 +33,10 @@ export default function ProductDetailTech (){
             else{
                 await addFavorite(parseInt(id));
             }
-    };   
+    }; 
+    useEffect(() =>{
+        console.log(favorite);
+    }, [favorite]);  
 
     return (
         <div>

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import useStorage from "./../component/useStorage";
 
 const { VITE_API_URL } = import.meta.env;
 
 const useProducts = () => {
     const [techs, setTechs] = useState([]);
-    const [favorite, setFavorite] = useState([]);
+    const [favorite, setFavorite] = useStorage("Favorites", []);
 
     useEffect(() => {
         fetch(`${VITE_API_URL}/teches`)
