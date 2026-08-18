@@ -25,8 +25,12 @@ export default function ProductComparatorTech (){
 
     const compareCard = async () => {
         const prodotto = refProdotto.current.value;
+        const isPresent = compProduct.some(cp => cp.id == prodotto);
         if(!prodotto.trim()){
             alert("inserisci un prodotto tra le opzioni");
+        }
+        else if (isPresent){
+            alert("il prodotto è già presente");
         }
         else{
             await getProduct(prodotto);

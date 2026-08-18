@@ -7,7 +7,7 @@ const ProductCard = memo(({ prop , fun }) => {
             <img src={prop.image} alt="immagine prodotto" align="center" className="mt-2"/>
         </div>
         <div className="d-flex flex-column justify-content-evenly contenitore">
-            <div class="d-grid justify-content-md-end">
+            <div className="d-grid justify-content-md-end">
                 <button className="btn btn-danger" onClick={fun}>X</button>
             </div>
             <p className="text-center"><strong>Titolo: </strong><br />{prop.title}</p>
