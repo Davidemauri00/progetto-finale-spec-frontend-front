@@ -61,10 +61,6 @@ export default function ProductDetailTech (){
                     </div>
                 </div>
             </div>
-            <div>
-                {favorite.some(f => f.id === parseInt(id)) ? (<p>Sono un preferitoo</p>) : (<p>"ciaooo"</p>)}
-
-            </div>
         </div>
     )
 }
