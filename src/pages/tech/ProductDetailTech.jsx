@@ -34,10 +34,6 @@ export default function ProductDetailTech (){
                 await addFavorite(parseInt(id));
             }
     }; 
-    useEffect(() =>{
-        console.log(favorite);
-    }, [favorite]);  
-
     return (
         <div>
             <h1>{singleTech.title}</h1>

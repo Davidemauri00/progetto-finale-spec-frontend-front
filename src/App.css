@@ -1,11 +1,19 @@
 .contenitore {
     width: 250px;
-    height: 200px;
+    height: 220px;
+}
+
+.contenitore .btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
 }
 
 .contenitore img {
     width: auto;
-    height: 90%;
+    height: 80%;
 }
 
 .contenitore-dettaglio {

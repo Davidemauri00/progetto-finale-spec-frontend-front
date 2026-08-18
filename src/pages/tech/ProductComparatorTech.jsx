@@ -25,13 +25,15 @@ export default function ProductComparatorTech (){
 
     const compareCard = async () => {
         const prodotto = refProdotto.current.value;
-        console.log(prodotto);
         if(!prodotto.trim()){
             alert("inserisci un prodotto tra le opzioni");
         }
         else{
             await getProduct(prodotto);
         }
+    }
+    function cancComp (obsolete) {
+        setCompProduct(prec => prec.filter(p => p.id !== obsolete));
     }
 
     return (
@@ -47,7 +49,7 @@ export default function ProductComparatorTech (){
         </div>
         <div className="d-flex container flex-wrap">
             {compProduct.map(ct => {
-                return (<ProductCard key={ct.id} prop={ct} />)
+                return (<ProductCard key={ct.id} prop={ct}  fun={() => cancComp(ct.id)} />)
             })}
         </div>
     </div>
