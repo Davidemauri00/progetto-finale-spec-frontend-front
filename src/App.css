@@ -14,7 +14,12 @@
 .contenitore img {
     width: auto;
     height: 80%;
+    transition: .5s ease;
 }
+
+.contenitore:hover img{
+    opacity: 0.3;
+} 
 
 .contenitore-dettaglio {
     width: 500px;
